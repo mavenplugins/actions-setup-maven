@@ -4,8 +4,9 @@ import * as installer from './installer';
 async function run() {
   try {
     let version = core.getInput('maven-version');
-    if (version) {
-      await installer.getMaven(version);
+    let mavenRepoUrl = core.getInput('maven-repo-url');
+    if (version && mavenRepoUrl) {
+      await installer.getMaven(version, mavenRepoUrl);
     }
   } catch (error) {
     core.setFailed((error as Error).message);
